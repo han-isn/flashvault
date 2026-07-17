@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { AppleIcon, GitHubIcon } from "@/components/brand-icons";
-import { PRIMARY_DOWNLOAD } from "@/lib/releases";
 import { GITHUB_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -30,18 +29,9 @@ export function DownloadButton({
   large?: boolean;
   compact?: boolean;
 }) {
-  const href = PRIMARY_DOWNLOAD?.url ?? "#install";
-  const label = compact
-    ? "Install"
-    : PRIMARY_DOWNLOAD?.id === "macos"
-      ? "Download for macOS"
-      : PRIMARY_DOWNLOAD
-        ? `Download for ${PRIMARY_DOWNLOAD.label}`
-        : "Install";
-
   return (
     <a
-      href={href}
+      href="#install"
       className={cn(
         buttonFocus,
         "inline-flex items-center justify-center gap-2 rounded-lg bg-accent font-medium text-accent-deep shadow-[0_8px_24px_-10px_rgb(255_179_71_/_0.65)] transition-[transform,background-color] hover:bg-accent-strong active:scale-[0.96]",
@@ -50,10 +40,8 @@ export function DownloadButton({
         !large && !compact && "h-10 px-4 text-sm",
       )}
     >
-      {PRIMARY_DOWNLOAD?.id === "macos" || !PRIMARY_DOWNLOAD ? (
-        <AppleIcon className={large ? "h-4 w-4" : "h-3.5 w-3.5"} />
-      ) : null}
-      {label}
+      <AppleIcon className={large ? "h-4 w-4" : "h-3.5 w-3.5"} />
+      {compact ? "Install" : "Install with Homebrew"}
     </a>
   );
 }

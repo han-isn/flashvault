@@ -14,7 +14,7 @@ export const PLATFORMS = [
     name: "macOS",
     requirement: "Big Sur or newer",
     status: "supported" as const,
-    note: "Homebrew cask or zip download.",
+    note: "Install with Homebrew.",
   },
   {
     id: "windows" as const,

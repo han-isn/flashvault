@@ -9,11 +9,7 @@ import {
 } from "@/components/brand-icons";
 import { DownloadButton, GitHubButton } from "@/components/visuals";
 import { FlashVaultLogo } from "@/components/flashvault-logo";
-import {
-  DOWNLOADS,
-  hasMacosDownload,
-  RELEASE_VERSION,
-} from "@/lib/releases";
+import { DOWNLOADS, RELEASE_VERSION } from "@/lib/releases";
 import {
   BREW_INSTALL,
   GITHUB_URL,
@@ -319,10 +315,12 @@ export function PlatformsSection() {
         <div className="mt-12 grid gap-8 border-t border-white/[0.06] pt-10 md:grid-cols-3 md:gap-10">
           {PLATFORMS.map((platform, index) => {
             const Icon = platformIcons[platform.id];
-            const downloadReady =
+            const statusLabel =
               platform.id === "macos"
-                ? hasMacosDownload
-                : DOWNLOADS.some((item) => item.id === platform.id);
+                ? "Homebrew"
+                : DOWNLOADS.some((item) => item.id === platform.id)
+                  ? "Download available"
+                  : platformStatusLabel(platform.status);
 
             return (
               <motion.div
@@ -344,7 +342,7 @@ export function PlatformsSection() {
                   </h3>
                 </div>
                 <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-accent/75">
-                  {downloadReady ? "Download available" : platformStatusLabel(platform.status)}
+                  {statusLabel}
                 </p>
                 <p className="mt-2 text-sm text-muted">{platform.requirement}</p>
                 <p className="mt-1 text-sm leading-relaxed text-paper/45">
@@ -389,13 +387,12 @@ export function InstallSection() {
             transition={{ type: "spring", duration: 0.5, bounce: 0, delay: 0.05 }}
           >
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent/80">
-              macOS · recommended
+              macOS
             </p>
             <h3 className="mt-2 text-xl font-semibold tracking-tight">Homebrew</h3>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
-              Best path for unsigned builds — skips Chrome’s download scare and
-              clears Gatekeeper quarantine for you. Newer Homebrew may ask you
-              to trust this tap once.
+              The supported macOS install. Clears Gatekeeper quarantine for
+              unsigned builds. Newer Homebrew may ask you to trust this tap once.
             </p>
             <pre className="mt-5 overflow-x-auto rounded-xl bg-black/45 px-4 py-3.5 font-mono text-[12px] leading-relaxed text-accent outline outline-1 outline-white/[0.08] md:text-[13px]">
               {BREW_INSTALL}
@@ -415,7 +412,7 @@ export function InstallSection() {
             {DOWNLOADS.length > 0 ? (
               <div className="mt-10">
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
-                  Or direct download
+                  Other platforms
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2.5">
                   {DOWNLOADS.map((item) => {
@@ -435,20 +432,8 @@ export function InstallSection() {
                     );
                   })}
                 </div>
-                {hasMacosDownload ? (
-                  <p className="mt-4 max-w-md text-pretty text-sm text-paper/40">
-                    Zip tip: Chrome warning → Keep → Keep anyway. Unzip, move to
-                    Applications, then double-click{" "}
-                    <span className="text-paper/60">Open FlashVault</span>.
-                  </p>
-                ) : null}
               </div>
-            ) : (
-              <p className="mt-10 text-sm text-muted">
-                Direct downloads appear here when a release asset is published.
-                Prefer Homebrew above, or build from source.
-              </p>
-            )}
+            ) : null}
           </motion.div>
 
           <motion.div
