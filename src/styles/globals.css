@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-background: #0c0e13;
+  --color-background-secondary: #101319;
+  --color-panel: #151923;
+  --color-card: #1a1f2a;
+  --color-elevated: #1f2532;
+
+  --color-border-subtle: #232936;
+  --color-border-strong: #343d4e;
+
+  --color-foreground: #f4f1ea;
+  --color-muted-foreground: #9ba3b4;
+  --color-subtle-foreground: #6b7385;
+
+  --color-accent: #ffb347;
+  --color-accent-soft: #ffb347;
+  --color-accent-strong: #ffc266;
+  --color-accent-deep: #1a1408;
+  --color-accent-cyan: #38d9c8;
+  --color-success: #65d46e;
+  --color-warning: #ffb347;
+  --color-destructive: #ff5c7a;
+}
+
+@layer base {
+  * {
+    @apply border-border-subtle;
+  }
+
+  html,
+  body,
+  #root {
+    @apply relative z-[1] h-full;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgb(255 179 71 / 0.04), transparent 60%),
+      linear-gradient(180deg, #0d1016 0%, #0c0e13 38%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ruffle-player {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+
+  ruffle-player canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  ::selection {
+    background: rgb(255 179 71 / 0.22);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 0.07);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(255 255 255 / 0.14);
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .flashvault-scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgb(255 255 255 / 0.015) 0,
+      rgb(255 255 255 / 0.015) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  }
+
+  .flashvault-focus {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/55 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  .flashvault-card-lift {
+    transition-property: border-color, background-color, box-shadow, transform;
+    transition-duration: 0.2s;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .flashvault-card-lift:hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-elevated);
+    transform: translateY(-2px);
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.04) inset,
+      0 12px 30px -14px rgb(0 0 0 / 0.7);
+  }
+
+  .flashvault-media {
+    outline: 1px solid rgb(255 255 255 / 0.1);
+    outline-offset: -1px;
+  }
+
+  .flashvault-cover-scrim {
+    background: linear-gradient(
+      to top,
+      rgb(0 0 0 / 0.88) 0%,
+      rgb(0 0 0 / 0.55) 26%,
+      rgb(0 0 0 / 0.12) 58%,
+      transparent 100%
+    );
+  }
+
+  .flashvault-hero-scrim {
+    background:
+      linear-gradient(to top, rgb(7 8 11 / 0.92) 4%, rgb(7 8 11 / 0.45) 38%, transparent 72%),
+      linear-gradient(to right, rgb(7 8 11 / 0.78) 0%, rgb(7 8 11 / 0.1) 52%, transparent 100%);
+  }
+
+  .flashvault-hero-glow {
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.05) inset,
+      0 30px 60px -28px rgb(0 0 0 / 0.85);
+  }
+
+  .flashvault-overlay-btn {
+    @apply inline-flex items-center justify-center rounded-md border border-white/15 bg-black/55 text-white/85 backdrop-blur-[2px] transition-colors hover:bg-black/70 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/30;
+  }
+
+  .flashvault-preloader-bar {
+    animation: flashvault-preloader 1.2s ease-in-out infinite;
+    background: var(--color-accent);
+  }
+
+  @keyframes flashvault-preloader {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(320%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .flashvault-card-lift {
+      transform: none !important;
+    }
+  }
+}

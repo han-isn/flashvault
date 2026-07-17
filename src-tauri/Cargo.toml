@@ -1,0 +1,32 @@
+[package]
+name = "flashvault"
+version = "0.1.0"
+description = "FlashVault desktop app"
+authors = ["FlashVault"]
+edition = "2021"
+
+[lib]
+name = "tauri_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+dirs = "6"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+# native-tls uses the OS trust store (macOS Keychain) — rustls often fails
+# behind corporate proxies / custom CAs and breaks Archive.org downloads.
+reqwest = { version = "0.12", features = ["native-tls", "stream", "blocking", "json"], default-features = false }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "io-util"] }
+futures-util = "0.3"
+swf = "0.2.2"
+image = { version = "0.25", features = ["jpeg", "png"] }
+flate2 = "1"

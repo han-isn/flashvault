@@ -1,0 +1,42 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+public/ruffle
+*.local
+.env
+.env.*
+!.env.example
+
+# Landing build output
+landing/dist
+
+# Desktop installers (generate with sync:downloads; do not commit binaries)
+landing/public/downloads/*.dmg
+landing/public/downloads/*.zip
+landing/public/downloads/*.exe
+landing/public/downloads/*.AppImage
+landing/public/downloads/*.app
+landing/public/downloads/*.command
+landing/public/downloads/.macos-staging
+!landing/public/downloads/README.md
+!landing/public/downloads/.gitkeep
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
