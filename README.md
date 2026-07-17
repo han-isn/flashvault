@@ -56,7 +56,7 @@ npm run sync:downloads         # copy installers → landing/public/downloads/ (
 npm run build:all              # desktop + sync + landing
 ```
 
-Installers under `landing/public/downloads/` are **not** committed. Prefer [GitHub Releases](https://github.com/sirinserhan/flashvault/releases) for distribution, or run `sync:downloads` before deploying the landing site locally.
+Installers under `landing/public/downloads/` are **not** committed. Prefer [GitHub Releases](https://github.com/han-isn/flashvault/releases) for distribution, or run `sync:downloads` before deploying the landing site locally.
 
 ### Scripts
 

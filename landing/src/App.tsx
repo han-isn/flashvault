@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import {
-  AppPreview,
   DownloadButton,
   GitHubButton,
   ScrollHint,
@@ -50,9 +49,22 @@ export default function App() {
               </div>
             </motion.div>
 
-            <div className="relative lg:translate-y-2">
-              <AppPreview />
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ type: "spring", duration: 0.75, bounce: 0, delay: 0.12 }}
+              className="relative lg:translate-y-2"
+            >
+              <img
+                src="/banner.png"
+                alt="FlashVault library — browse, filter, and play offline"
+                width={2560}
+                height={1680}
+                className="flashvault-media w-full rounded-2xl shadow-[0_40px_80px_-28px_rgb(0_0_0_/_0.85)]"
+                decoding="async"
+                fetchPriority="high"
+              />
+            </motion.div>
           </div>
         </div>
 

@@ -9,7 +9,7 @@ Main app repo can stay private. Create a **public** repo named `homebrew-flashva
 ```bash
 # from this monorepo
 git subtree split -P homebrew -b homebrew-tap
-# push that branch to a new public repo: sirinserhan/homebrew-flashvault
+# push that branch to a new public repo: han-isn/homebrew-flashvault
 ```
 
 Or copy `Casks/flashvault.rb` into the public tap manually.
@@ -17,7 +17,7 @@ Or copy `Casks/flashvault.rb` into the public tap manually.
 ## Users
 
 ```bash
-brew tap sirinserhan/flashvault
+brew tap han-isn/flashvault
 brew install --cask flashvault
 ```
 

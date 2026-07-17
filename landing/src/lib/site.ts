@@ -1,9 +1,9 @@
 /** Public project links — keep in sync with the GitHub repo. */
-export const GITHUB_URL = "https://github.com/sirinserhan/flashvault";
+export const GITHUB_URL = "https://github.com/han-isn/flashvault";
 export const GITHUB_ISSUES_URL = `${GITHUB_URL}/issues`;
 export const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
 
-export const BREW_TAP = "sirinserhan/flashvault";
+export const BREW_TAP = "han-isn/flashvault";
 export const BREW_INSTALL = `brew tap ${BREW_TAP}
 brew install --cask flashvault`;
 
