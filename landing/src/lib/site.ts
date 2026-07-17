@@ -5,6 +5,7 @@ export const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
 
 export const BREW_TAP = "han-isn/flashvault";
 export const BREW_INSTALL = `brew tap ${BREW_TAP}
+brew trust ${BREW_TAP}
 brew install --cask flashvault`;
 
 export const PLATFORMS = [

@@ -56,7 +56,17 @@ npm run sync:downloads         # copy installers → landing/public/downloads/ (
 npm run build:all              # desktop + sync + landing
 ```
 
-Installers under `landing/public/downloads/` are **not** committed. Prefer [GitHub Releases](https://github.com/han-isn/flashvault/releases) for distribution, or run `sync:downloads` before deploying the landing site locally.
+## Install (macOS)
+
+```bash
+brew tap han-isn/flashvault
+brew trust han-isn/flashvault
+brew install --cask flashvault
+```
+
+Or download the zip from [GitHub Releases](https://github.com/han-isn/flashvault/releases). Installers under `landing/public/downloads/` are gitignored — use Releases (or `sync:downloads` before a local landing deploy).
+
+Homebrew tap source: [`han-isn/homebrew-flashvault`](https://github.com/han-isn/homebrew-flashvault).
 
 ### Scripts
 

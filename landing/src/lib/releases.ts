@@ -1,8 +1,12 @@
 import available from "@/lib/available-downloads.json";
+import { GITHUB_URL } from "@/lib/site";
 
 export const RELEASE_VERSION = import.meta.env.VITE_APP_VERSION ?? "0.1.0";
 
-/** Installers are served from the landing site’s `public/downloads/`. */
+/** Prefer GitHub Releases so installers work without committing binaries. */
+const releaseAsset = (filename: string) =>
+  `${GITHUB_URL}/releases/download/v${RELEASE_VERSION}/${filename}`;
+
 const downloadsBase = (
   import.meta.env.VITE_DOWNLOADS_BASE ?? "/downloads"
 ).replace(/\/$/, "");
@@ -10,15 +14,15 @@ const downloadsBase = (
 /** Unsigned macOS: zip includes app + double-click Open helper. */
 export const MACOS_DOWNLOAD_URL =
   import.meta.env.VITE_MACOS_DMG_URL ??
-  `${downloadsBase}/FlashVault-macOS.zip`;
+  releaseAsset("FlashVault-macOS.zip");
 
 export const WINDOWS_INSTALLER_URL =
   import.meta.env.VITE_WINDOWS_INSTALLER_URL ??
-  `${downloadsBase}/FlashVault-Windows.exe`;
+  releaseAsset("FlashVault-Windows.exe");
 
 export const LINUX_APPIMAGE_URL =
   import.meta.env.VITE_LINUX_APPIMAGE_URL ??
-  `${downloadsBase}/FlashVault-Linux.AppImage`;
+  releaseAsset("FlashVault-Linux.AppImage");
 
 const ALL_DOWNLOADS = [
   {
@@ -41,10 +45,21 @@ const ALL_DOWNLOADS = [
   },
 ] as const;
 
-/** Only platforms that were synced into `public/downloads/`. */
-export const DOWNLOADS = ALL_DOWNLOADS.filter((item) => available[item.id]);
+/**
+ * Platforms with a published release asset, or locally synced into
+ * `public/downloads/` (dev / Vercel with binaries).
+ */
+const localAvailable = available as Record<string, boolean>;
+
+export const DOWNLOADS = ALL_DOWNLOADS.filter((item) => {
+  if (item.id === "macos") return true; // shipped via GitHub Releases
+  return Boolean(localAvailable[item.id]);
+});
 
 export const PRIMARY_DOWNLOAD =
   DOWNLOADS.find((item) => item.id === "macos") ?? DOWNLOADS[0];
 
 export const hasMacosDownload = DOWNLOADS.some((item) => item.id === "macos");
+
+/** @deprecated kept for tooling that still syncs into public/downloads */
+export const localDownloadsBase = downloadsBase;

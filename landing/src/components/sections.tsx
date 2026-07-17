@@ -394,7 +394,8 @@ export function InstallSection() {
             <h3 className="mt-2 text-xl font-semibold tracking-tight">Homebrew</h3>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
               Best path for unsigned builds — skips Chrome’s download scare and
-              clears Gatekeeper quarantine for you.
+              clears Gatekeeper quarantine for you. Newer Homebrew may ask you
+              to trust this tap once.
             </p>
             <pre className="mt-5 overflow-x-auto rounded-xl bg-black/45 px-4 py-3.5 font-mono text-[12px] leading-relaxed text-accent outline outline-1 outline-white/[0.08] md:text-[13px]">
               {BREW_INSTALL}
@@ -444,8 +445,8 @@ export function InstallSection() {
               </div>
             ) : (
               <p className="mt-10 text-sm text-muted">
-                Binary downloads appear here after a release build. Until then,
-                use Homebrew (when the tap is live) or build from source.
+                Direct downloads appear here when a release asset is published.
+                Prefer Homebrew above, or build from source.
               </p>
             )}
           </motion.div>
